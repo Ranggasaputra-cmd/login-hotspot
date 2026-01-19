@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Hotspot</title>
+    <title>Login Hotspot - Akses Internet</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -14,75 +14,177 @@
         }
         
         body {
-            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
-            background-size: 400% 400%;
-            animation: gradient 15s ease infinite;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 20px;
-        }
-        
-        @keyframes gradient {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+            overflow: hidden;
         }
         
         .container {
             width: 100%;
             max-width: 420px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Background Animation */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            animation: float 15s infinite linear;
+        }
+        
+        .circle:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .circle:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 20%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+        
+        .circle:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 4s;
+        }
+        
+        .circle:nth-child(4) {
+            width: 100px;
+            height: 100px;
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 6s;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
         }
         
         .login-card {
-            background-color: rgba(255, 255, 255, 0.95);
-            border-radius: 15px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
             overflow: hidden;
-            padding: 40px 30px;
+            padding: 40px 35px;
             text-align: center;
-            animation: fadeIn 0.8s ease-out;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: cardAppear 0.8s ease-out;
+            position: relative;
         }
         
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes cardAppear {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
         
         .hotspot-logo {
-            margin-bottom: 25px;
+            margin-bottom: 35px;
+            position: relative;
+        }
+        
+        .logo-container {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #00b4db, #0083b0);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 20px rgba(0, 131, 176, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo-container::before {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            top: -10px;
+            left: -10px;
+        }
+        
+        .logo-container::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            bottom: -5px;
+            right: -5px;
         }
         
         .hotspot-logo i {
-            font-size: 60px;
-            color: #2d5afd;
-            margin-bottom: 10px;
+            font-size: 50px;
+            color: white;
+            z-index: 1;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
         }
         
         .hotspot-logo h1 {
-            color: #333;
+            color: white;
             font-size: 28px;
             font-weight: 700;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
         }
         
         .hotspot-logo p {
-            color: #666;
-            font-size: 14px;
-            margin-top: 5px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 15px;
+            font-weight: 400;
         }
         
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             text-align: left;
         }
         
         .form-group label {
             display: block;
-            margin-bottom: 8px;
-            color: #333;
-            font-weight: 600;
-            font-size: 14px;
+            margin-bottom: 10px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            font-size: 15px;
+            padding-left: 5px;
         }
         
         .input-with-icon {
@@ -91,32 +193,59 @@
         
         .input-with-icon i {
             position: absolute;
-            left: 15px;
+            left: 20px;
             top: 50%;
             transform: translateY(-50%);
-            color: #777;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 18px;
         }
         
         .input-with-icon input {
             width: 100%;
-            padding: 15px 15px 15px 45px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
+            padding: 18px 20px 18px 55px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
             font-size: 16px;
             transition: all 0.3s;
+            color: white;
+            outline: none;
+        }
+        
+        .input-with-icon input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
         }
         
         .input-with-icon input:focus {
-            border-color: #2d5afd;
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(45, 90, 253, 0.1);
+            border-color: #00b4db;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 4px rgba(0, 180, 219, 0.15);
+        }
+        
+        .input-with-icon input:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+        
+        .password-toggle:hover {
+            color: white;
         }
         
         .options {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 25px;
+            margin-bottom: 30px;
             font-size: 14px;
         }
         
@@ -126,36 +255,68 @@
         }
         
         .remember-me input {
-            margin-right: 8px;
+            margin-right: 10px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+            accent-color: #00b4db;
+        }
+        
+        .remember-me label {
+            color: rgba(255, 255, 255, 0.8);
+            cursor: pointer;
         }
         
         .forgot-password {
-            color: #2d5afd;
+            color: #00b4db;
             text-decoration: none;
             font-weight: 600;
+            transition: all 0.3s;
         }
         
         .forgot-password:hover {
+            color: #0083b0;
             text-decoration: underline;
         }
         
         .login-button {
             width: 100%;
-            padding: 15px;
-            background: linear-gradient(to right, #2d5afd, #6a11cb);
+            padding: 18px;
+            background: linear-gradient(to right, #00b4db, #0083b0);
             color: white;
             border: none;
-            border-radius: 8px;
-            font-size: 16px;
+            border-radius: 12px;
+            font-size: 17px;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.3s;
-            box-shadow: 0 4px 15px rgba(45, 90, 253, 0.3);
+            box-shadow: 0 6px 20px rgba(0, 180, 219, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
         }
         
         .login-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(45, 90, 253, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 180, 219, 0.4);
+        }
+        
+        .login-button:hover::before {
+            left: 100%;
         }
         
         .login-button:active {
@@ -163,255 +324,323 @@
         }
         
         .login-button i {
-            margin-right: 10px;
-        }
-        
-        .divider {
-            display: flex;
-            align-items: center;
-            margin: 25px 0;
-            color: #999;
-        }
-        
-        .divider::before, .divider::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background-color: #ddd;
-        }
-        
-        .divider span {
-            padding: 0 15px;
-            font-size: 14px;
-        }
-        
-        .alternative-login {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-        
-        .alt-login-btn {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            font-size: 20px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        
-        .facebook {
-            background-color: #3b5998;
-        }
-        
-        .google {
-            background-color: #dd4b39;
-        }
-        
-        .twitter {
-            background-color: #1da1f2;
-        }
-        
-        .alt-login-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-        
-        .register-link {
-            color: #666;
-            font-size: 14px;
-        }
-        
-        .register-link a {
-            color: #2d5afd;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        
-        .register-link a:hover {
-            text-decoration: underline;
+            font-size: 18px;
         }
         
         .hotspot-info {
-            margin-top: 30px;
-            padding: 15px;
-            background-color: rgba(45, 90, 253, 0.1);
-            border-radius: 8px;
-            font-size: 13px;
-            color: #333;
+            margin-top: 35px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
             text-align: left;
-            line-height: 1.5;
+            line-height: 1.6;
+            border-left: 4px solid #00b4db;
         }
         
         .hotspot-info i {
-            color: #2d5afd;
+            color: #00b4db;
+            margin-right: 10px;
+            font-size: 16px;
+        }
+        
+        .hotspot-info p {
+            margin-bottom: 8px;
+        }
+        
+        .hotspot-info p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .connection-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+        
+        .connection-status i {
             margin-right: 8px;
+            color: #4cd964;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+        
+        .error-message {
+            color: #ff6b6b;
+            font-size: 13px;
+            margin-top: 8px;
+            padding-left: 5px;
+            display: none;
+            font-weight: 500;
         }
         
         /* Responsive adjustments */
         @media (max-width: 480px) {
             .login-card {
-                padding: 30px 20px;
+                padding: 30px 25px;
             }
             
             .hotspot-logo h1 {
                 font-size: 24px;
             }
             
+            .logo-container {
+                width: 85px;
+                height: 85px;
+            }
+            
+            .hotspot-logo i {
+                font-size: 40px;
+            }
+            
             .options {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 10px;
+                gap: 15px;
             }
         }
         
-        .error-message {
-            color: #e74c3c;
-            font-size: 13px;
-            margin-top: 5px;
+        /* Loading animation */
+        .loader {
             display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
     </style>
 </head>
 <body>
+    <!-- Background Animation -->
+    <div class="background-animation">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+    
     <div class="container">
         <div class="login-card">
             <div class="hotspot-logo">
-                <i class="fas fa-wifi"></i>
+                <div class="logo-container">
+                    <i class="fas fa-wifi"></i>
+                </div>
                 <h1>Hotspot Login</h1>
-                <p>Silakan login untuk mengakses internet</p>
+                <p>Masuk untuk mengakses jaringan internet</p>
             </div>
             
             <form id="loginForm">
                 <div class="form-group">
-                    <label for="username">Username atau Email</label>
+                    <label for="username"><i class="fas fa-user-circle"></i> Username</label>
                     <div class="input-with-icon">
                         <i class="fas fa-user"></i>
-                        <input type="text" id="username" placeholder="Masukkan username atau email" required>
+                        <input type="text" id="username" placeholder="Masukkan username Anda" required>
                     </div>
-                    <div class="error-message" id="username-error">Username atau email tidak valid</div>
+                    <div class="error-message" id="username-error">Username harus diisi (minimal 3 karakter)</div>
                 </div>
                 
                 <div class="form-group">
-                    <label for="password">Password</label>
+                    <label for="password"><i class="fas fa-key"></i> Password</label>
                     <div class="input-with-icon">
                         <i class="fas fa-lock"></i>
-                        <input type="password" id="password" placeholder="Masukkan password" required>
+                        <input type="password" id="password" placeholder="Masukkan password Anda" required>
+                        <span class="password-toggle" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </span>
                     </div>
-                    <div class="error-message" id="password-error">Password harus minimal 6 karakter</div>
+                    <div class="error-message" id="password-error">Password harus diisi (minimal 6 karakter)</div>
                 </div>
                 
                 <div class="options">
                     <div class="remember-me">
                         <input type="checkbox" id="remember">
-                        <label for="remember">Ingat saya</label>
+                        <label for="remember">Ingat saya di perangkat ini</label>
                     </div>
                     <a href="#" class="forgot-password">Lupa password?</a>
                 </div>
                 
-                <button type="submit" class="login-button">
-                    <i class="fas fa-sign-in-alt"></i> Login
+                <button type="submit" class="login-button" id="loginButton">
+                    <span id="buttonText">Login ke Jaringan</span>
+                    <div class="loader" id="buttonLoader"></div>
+                    <i class="fas fa-sign-in-alt"></i>
                 </button>
             </form>
             
-            <div class="divider">
-                <span>Atau login dengan</span>
-            </div>
-            
-            <div class="alternative-login">
-                <div class="alt-login-btn facebook">
-                    <i class="fab fa-facebook-f"></i>
-                </div>
-                <div class="alt-login-btn google">
-                    <i class="fab fa-google"></i>
-                </div>
-                <div class="alt-login-btn twitter">
-                    <i class="fab fa-twitter"></i>
-                </div>
-            </div>
-            
-            <div class="register-link">
-                Tidak punya akun? <a href="#">Daftar di sini</a>
+            <div class="connection-status">
+                <i class="fas fa-circle"></i>
+                <span>Hotspot tersedia • Koneksi aman</span>
             </div>
             
             <div class="hotspot-info">
-                <p><i class="fas fa-info-circle"></i> Hotspot ini disediakan oleh penyedia layanan internet. Setelah login, Anda dapat mengakses internet selama 24 jam.</p>
+                <p><i class="fas fa-info-circle"></i> Login akan memberikan Anda akses internet selama 24 jam.</p>
+                <p><i class="fas fa-shield-alt"></i> Koneksi Anda dienkripsi dan aman.</p>
+                <p><i class="fas fa-clock"></i> Sesi akan berakhir setelah 30 menit tidak aktif.</p>
             </div>
         </div>
     </div>
 
     <script>
-        document.getElementById('loginForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const username = document.getElementById('username').value;
-            const password = document.getElementById('password').value;
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('loginForm');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const togglePassword = document.getElementById('togglePassword');
+            const loginButton = document.getElementById('loginButton');
+            const buttonText = document.getElementById('buttonText');
+            const buttonLoader = document.getElementById('buttonLoader');
             const usernameError = document.getElementById('username-error');
             const passwordError = document.getElementById('password-error');
             
-            // Reset error messages
-            usernameError.style.display = 'none';
-            passwordError.style.display = 'none';
-            
-            let isValid = true;
-            
-            // Validate username (email or alphanumeric)
-            if (!username || username.length < 3) {
-                usernameError.style.display = 'block';
-                isValid = false;
-            }
-            
-            // Validate password
-            if (!password || password.length < 6) {
-                passwordError.style.display = 'block';
-                isValid = false;
-            }
-            
-            if (isValid) {
-                // Simulate login process
-                const loginButton = document.querySelector('.login-button');
-                const originalText = loginButton.innerHTML;
+            // Toggle password visibility
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
                 
-                loginButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sedang login...';
-                loginButton.disabled = true;
-                
-                // Simulate API call delay
-                setTimeout(() => {
-                    alert('Login berhasil! Selamat menikmati akses internet.');
-                    loginButton.innerHTML = originalText;
-                    loginButton.disabled = false;
-                    
-                    // In a real scenario, you would redirect to another page
-                    // window.location.href = 'success.html';
-                }, 1500);
-            }
-        });
-        
-        // Add click events to alternative login buttons
-        document.querySelectorAll('.alt-login-btn').forEach(button => {
-            button.addEventListener('click', function() {
-                const platform = this.classList.contains('facebook') ? 'Facebook' : 
-                                this.classList.contains('google') ? 'Google' : 'Twitter';
-                
-                alert(`Login dengan ${platform} akan dialihkan ke halaman otentikasi.`);
+                // Change icon
+                const icon = this.querySelector('i');
+                if (type === 'text') {
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
             });
-        });
-        
-        // Forgot password link
-        document.querySelector('.forgot-password').addEventListener('click', function(e) {
-            e.preventDefault();
-            alert('Link reset password akan dikirim ke email terdaftar.');
-        });
-        
-        // Register link
-        document.querySelector('.register-link a').addEventListener('click', function(e) {
-            e.preventDefault();
-            alert('Anda akan dialihkan ke halaman pendaftaran.');
+            
+            // Form validation on input
+            usernameInput.addEventListener('input', function() {
+                if (this.value.length >= 3) {
+                    usernameError.style.display = 'none';
+                    this.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+                }
+            });
+            
+            passwordInput.addEventListener('input', function() {
+                if (this.value.length >= 6) {
+                    passwordError.style.display = 'none';
+                    this.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+                }
+            });
+            
+            // Form submission
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = usernameInput.value.trim();
+                const password = passwordInput.value;
+                
+                // Reset error messages
+                usernameError.style.display = 'none';
+                passwordError.style.display = 'none';
+                usernameInput.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+                passwordInput.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+                
+                let isValid = true;
+                
+                // Validate username
+                if (!username || username.length < 3) {
+                    usernameError.style.display = 'block';
+                    usernameInput.style.borderColor = '#ff6b6b';
+                    isValid = false;
+                }
+                
+                // Validate password
+                if (!password || password.length < 6) {
+                    passwordError.style.display = 'block';
+                    passwordInput.style.borderColor = '#ff6b6b';
+                    isValid = false;
+                }
+                
+                if (isValid) {
+                    // Show loading state
+                    buttonText.style.display = 'none';
+                    buttonLoader.style.display = 'block';
+                    loginButton.disabled = true;
+                    
+                    // Simulate API call delay (2 seconds)
+                    setTimeout(() => {
+                        // Success simulation
+                        buttonLoader.style.display = 'none';
+                        buttonText.textContent = 'Login Berhasil!';
+                        buttonText.style.display = 'block';
+                        loginButton.style.background = 'linear-gradient(to right, #4cd964, #2ecc71)';
+                        
+                        // Show success message
+                        setTimeout(() => {
+                            alert('Login berhasil! Selamat menikmati akses internet.');
+                            
+                            // Reset form
+                            buttonText.textContent = 'Login ke Jaringan';
+                            loginButton.style.background = 'linear-gradient(to right, #00b4db, #0083b0)';
+                            loginButton.disabled = false;
+                            
+                            // In a real scenario, you would redirect to another page
+                            // window.location.href = 'dashboard.html';
+                        }, 500);
+                    }, 2000);
+                }
+            });
+            
+            // Forgot password link
+            document.querySelector('.forgot-password').addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Show a modal or redirect in a real application
+                const email = prompt('Masukkan email Anda untuk reset password:');
+                if (email) {
+                    alert(`Link reset password telah dikirim ke ${email}. Silakan periksa inbox Anda.`);
+                }
+            });
+            
+            // Add some random circle animations to background
+            function addRandomCircle() {
+                const animationDiv = document.querySelector('.background-animation');
+                const circle = document.createElement('div');
+                circle.classList.add('circle');
+                
+                // Random size
+                const size = Math.floor(Math.random() * 80) + 20;
+                circle.style.width = `${size}px`;
+                circle.style.height = `${size}px`;
+                
+                // Random position
+                circle.style.left = `${Math.random() * 100}%`;
+                circle.style.top = `${Math.random() * 100}%`;
+                
+                // Random animation delay
+                circle.style.animationDelay = `${Math.random() * 10}s`;
+                
+                animationDiv.appendChild(circle);
+                
+                // Remove circle after animation completes
+                setTimeout(() => {
+                    circle.remove();
+                }, 15000);
+            }
+            
+            // Add random circles periodically
+            setInterval(addRandomCircle, 3000);
+            
+            // Add some initial circles
+            for (let i = 0; i < 6; i++) {
+                setTimeout(addRandomCircle, i * 500);
+            }
         });
     </script>
 </body>
